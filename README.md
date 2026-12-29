@@ -1,27 +1,37 @@
 # seqtk
 
-TAFFISH wrapper for [seqtk](https://github.com/lh3/seqtk), Heng Li's fast and
-lightweight toolkit for processing FASTA and FASTQ files.
+seqtk converts and extracts sequences from FASTA and FASTQ files.
 
-This app packages upstream `seqtk v1.5` as `seqtk 1.5-r1`. The upstream usage
-banner reports `Version: 1.5-r133`, matching the upstream release name
-`seqtk-1.5 (r133)`. The default TAFFISH command runs the upstream `seqtk`
-executable directly, and command mode remains enabled for explicit
-`taf-seqtk seqtk ...` calls.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Package metadata:
+**TAFFISH Tool** · `seqtk` · `1.5-r1` · [Upstream](https://github.com/lh3/seqtk) · [TAFFISH Hub](https://taffish.github.io/en/apps/seqtk/1.5-r1/)
 
-```text
-name: seqtk
-command: taf-seqtk
-version: 1.5-r1
-kind: tool
-image: ghcr.io/taffish/seqtk:1.5-r1
-upstream release: v1.5
-upstream runtime banner: Version: 1.5-r133
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install seqtk 1.5-r1
 ```
 
 ## Quick Start
+
+Provide `reads.fq.gz`. Shell redirection replaces any existing `reads.fa`.
+
+```sh
+taf-seqtk-v1.5-r1 seqtk seq -a reads.fq.gz > reads.fa
+```
+
+Inspect the FASTA records in `reads.fa`; conversion drops quality scores.
+
+## Usage
+
+### Additional examples
 
 Show the TAFFISH package version:
 
@@ -71,7 +81,7 @@ Trim FASTQ reads:
 taf-seqtk seqtk trimfq reads.fq > trimmed.fq
 ```
 
-## Command Mode
+### Command Mode
 
 seqtk itself is a subcommand-style program:
 
@@ -98,7 +108,7 @@ taf-seqtk seq -a reads.fq
 In that form `seq` may be treated as the container's `seq` executable rather
 than the upstream `seqtk seq` subcommand.
 
-## Common Subcommands
+### Common Subcommands
 
 ```text
 seq       common FASTA/FASTQ transformations
@@ -131,7 +141,17 @@ taf-seqtk seqtk sample
 taf-seqtk seqtk trimfq
 ```
 
-## Input And Output
+### TAFFISH help
+
+```sh
+taf-seqtk-v1.5-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/seqtk/1.5-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Input And Output
 
 seqtk reads FASTA and FASTQ, including gzip-compressed input through zlib. Most
 commands write plain text FASTA, FASTQ, BED-like, or tabular output to stdout.
@@ -146,7 +166,38 @@ cat reads.fq.gz | taf-seqtk seqtk seq -a - > reads.fa
 The `sample` two-pass mode cannot read stdin because upstream needs to read the
 input twice. Use a file path for that mode.
 
-## Container Contents
+## Technical Details
+
+Release: [v1.5-r1](https://github.com/taffish/seqtk/tree/v1.5-r1) · [Package manifest](https://github.com/taffish/seqtk/blob/2ab73cc3d225770374522c8f31d5500ab0d72bf0/taffish.toml) · Image: `ghcr.io/taffish/seqtk:1.5-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [seqtk](https://github.com/lh3/seqtk), Heng Li's fast and
+lightweight toolkit for processing FASTA and FASTQ files.
+
+This app packages upstream `seqtk v1.5` as `seqtk 1.5-r1`. The upstream usage
+banner reports `Version: 1.5-r133`, matching the upstream release name
+`seqtk-1.5 (r133)`. The default TAFFISH command runs the upstream `seqtk`
+executable directly, and command mode remains enabled for explicit
+`taf-seqtk seqtk ...` calls.
+
+Package metadata:
+
+```text
+name: seqtk
+command: taf-seqtk
+version: 1.5-r1
+kind: tool
+image: ghcr.io/taffish/seqtk:1.5-r1
+upstream release: v1.5
+upstream runtime banner: Version: 1.5-r133
+```
+
+</details>
+
+<details>
+<summary>Container Contents</summary>
 
 The image contains:
 
@@ -162,7 +213,10 @@ compressors, databases, models, or plotting programs. gzip input support is
 implemented through zlib; the `gzip` command is present for convenience and
 smoke fixtures but is not called by seqtk.
 
-## Build Notes
+</details>
+
+<details>
+<summary>Build Notes</summary>
 
 The Dockerfile builds from the upstream `v1.5` source archive:
 
@@ -180,7 +234,10 @@ linux/amd64
 linux/arm64
 ```
 
-## Smoke Coverage
+</details>
+
+<details>
+<summary>Smoke Coverage</summary>
 
 The package smoke checks are self-contained and offline. They verify:
 
@@ -201,15 +258,10 @@ hpc, gap, split, and telo -P paths
 Smoke tests validate the container, command surface, and small functional paths.
 They do not replace full validation on production-scale sequencing data.
 
-## Upstream
+</details>
 
-- Project: seqtk
-- Source: <https://github.com/lh3/seqtk>
-- Packaged release: <https://github.com/lh3/seqtk/releases/tag/v1.5>
-- Upstream license: MIT
-- Citation: Heng Li, seqtk GitHub repository
-
-## Maintainer Commands
+<details>
+<summary>Maintainer Commands</summary>
 
 ```sh
 taf check
@@ -218,7 +270,27 @@ docker build -t ghcr.io/taffish/seqtk:1.5-r1 -f docker/Dockerfile .
 taf publish --release --dry-run
 ```
 
-## License
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
+
+- Project: seqtk
+- Source: <https://github.com/lh3/seqtk>
+- Packaged release: <https://github.com/lh3/seqtk/releases/tag/v1.5>
+- Upstream license: MIT
+- Citation: Heng Li, seqtk GitHub repository
+
+### License
 
 The TAFFISH packaging files are licensed under Apache-2.0. Upstream seqtk is
 distributed under the MIT License.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
