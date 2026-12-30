@@ -8,6 +8,10 @@ seqtk converts and extracts sequences from FASTA and FASTQ files.
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**Seqtk 1.5** reports build `1.5-r133`. Use `seqtk` before its FASTA and FASTQ subcommands, such as `subseq`, `sample`, `trimfq` and `fqchk`. Two-pass sampling with `sample -2` requires a file that can be read twice.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
